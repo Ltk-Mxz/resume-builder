@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Connexion{% endblock %}
+{% block page_title %}Connexion{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width: 400px; margin: 40px auto; padding: 20px;">
+  <form method="post">
+    {% csrf_token %}
+    <h2 style="text-align: center; margin-bottom: 20px;">Se Connecter</h2>
+    {% if messages %}
+      {% for message in messages %}
+        <p style="color: red;">{{ message }}</p>
+      {% endfor %}
+    {% endif %}
+    <div class="form-group">
+      <label for="username">Nom d'utilisateur :</label>
+      <input type="text" id="username" name="username" placeholder="Votre nom d'utilisateur" required>
+    </div>
+    <div class="form-group">
+      <label for="password">Mot de passe :</label>
+      <input type="password" id="password" name="password" placeholder="Votre mot de passe" required>
+    </div>
+    <button type="submit" class="btn1" style="width: 100%;">Se Connecter</button>
+    <p style="text-align: center; margin-top: 10px;">Pas de compte ? <a href="{% url 'register' %}">S'inscrire</a></p>
+  </form>
+</div>
+{% endblock %}

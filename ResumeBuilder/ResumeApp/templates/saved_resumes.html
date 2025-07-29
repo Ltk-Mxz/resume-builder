@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Mes CV{% endblock %}
+
+{% block content %}
+<div class="glass-card">
+    <h2 class="text-center mb-4"><i class="fas fa-folder-open me-2"></i>Mes CV sauvegardés</h2>
+    {% if resumes %}
+        <ul class="list-group">
+            {% for resume in resumes %}
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                <div>
+                    <strong>{{ resume.name }}</strong>
+                    <span class="text-muted ms-2">{{ resume.created_at|date:"d/m/Y H:i" }}</span>
+                </div>
+                <div class="d-flex gap-2">
+                    <a href="{% url 'view_resume' %}?resume_id={{ resume.id }}" class="btn btn-outline-primary btn-sm">
+                        <i class="fas fa-eye"></i> Voir
+                    </a>
+                    <a href="{% url 'edit_resume' resume.id %}" class="btn btn-outline-warning btn-sm" title="Editer">
+                        <i class="fas fa-edit"></i> Editer
+                    </a>
+                    <form action="{% url 'delete_resume' resume.id %}" method="post" style="display:inline;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-outline-danger btn-sm" title="Supprimer" onclick="return confirm('Voulez-vous vraiment supprimer ce CV ?');">
+                            <i class="fas fa-trash"></i> Supprimer
+                        </button>
+                    </form>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="text-center">Aucun CV sauvegardé pour le moment.</p>
+    {% endif %}
+    <div class="text-center mt-4">
+        <a href="{% url 'resume' %}" class="btn btn-primary">
+            <i class="fas fa-plus me-2"></i>Créer un nouveau CV
+        </a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block title %}Connexion{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="glass-card">
+            <h2 class="text-center text-white mb-4">Connexion</h2>
+            <form method="post" class="needs-validation" novalidate>
+                {% csrf_token %}
+                {% if form.errors %}
+                <div class="error-message">
+                    <i class="fas fa-exclamation-circle"></i>
+                    Nom d'utilisateur ou mot de passe incorrect.
+                </div>
+                {% endif %}
+                
+                <div class="mb-3">
+                    <label for="id_username" class="form-label text-white">Nom d'utilisateur</label>
+                    <input type="text" name="username" class="form-control" id="id_username" required>
+                </div>
+                
+                <div class="mb-4">
+                    <label for="id_password" class="form-label text-white">Mot de passe</label>
+                    <input type="password" name="password" class="form-control" id="id_password" required>
+                </div>
+                
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="fas fa-sign-in-alt me-2"></i>Se connecter
+                    </button>
+                </div>
+            </form>
+            
+            <div class="text-center mt-4">
+                <p class="text-white">
+                    Pas encore de compte ? 
+                    <a href="{% url 'register' %}" class="text-white"><strong>S'inscrire</strong></a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

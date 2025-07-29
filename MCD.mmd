@@ -1,0 +1,48 @@
+erDiagram
+    USER ||--o{ RESUME : possède
+    RESUME ||--o{ SKILL : contient
+    RESUME ||--o{ EDUCATION : contient
+    RESUME ||--o{ PROJECT : contient
+
+    USER {
+        int id PK
+        string username
+        string email
+        string password
+    }
+    RESUME {
+        int id PK
+        int user_id FK
+        string name
+        string email
+        string phone
+        string about
+        datetime created_at
+        datetime updated_at
+    }
+    SKILL {
+        int id PK
+        int resume_id FK
+        string name
+        string level
+    }
+    EDUCATION {
+        int id PK
+        int resume_id FK
+        string institution
+        string degree
+        string field_of_study
+        date start_date
+        date end_date
+        string description
+    }
+    PROJECT {
+        int id PK
+        int resume_id FK
+        string title
+        string description
+        string technologies
+        date start_date
+        date end_date
+        string url
+    }

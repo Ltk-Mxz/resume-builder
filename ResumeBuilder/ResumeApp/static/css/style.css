@@ -1,0 +1,652 @@
+:root {
+    --primary-color: #2ecc71;
+    --primary-dark: #27ae60;
+    --primary-light: #a8e6cf;
+    --error-color: #e74c3c;
+    --success-color: #2ecc71;
+    --white: #ffffff;
+    --black: #000000;
+    --text-dark: #000000;
+    --text-medium: #333333;
+    --text-light: #666666;
+    --glass-bg: rgba(255, 255, 255, 0.95);
+    --glass-border: rgba(255, 255, 255, 0.95);
+    --soft-green: #e8f5e9;
+    --medium-green: #c8e6c9;
+}
+
+body {
+    background: linear-gradient(135deg, 
+        var(--soft-green) 0%,
+        var(--medium-green) 25%,
+        var(--primary-light) 75%,
+        var(--primary-color) 100%
+    );
+    background-attachment: fixed;
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-dark);
+    padding: 0;
+    margin: 0;
+}
+
+/* Container principal */
+.container {
+    max-width: 1000px !important;
+    padding: 0 20px;
+}
+
+/* Effet Glassmorphisme */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 20px;
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+    padding: 2rem;
+    margin: 2rem auto;
+    max-width: 800px;
+    width: 100%;
+    transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.15);
+    background: var(--glass-bg);
+}
+
+/* Navbar responsive */
+.navbar {
+    background: var(--glass-bg) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 1rem 0;
+}
+
+.navbar-dark .navbar-nav .nav-link {
+    color: var(--black) !important;
+    font-weight: 600;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover {
+    color: var(--primary-dark) !important;
+}
+
+.navbar-dark .navbar-brand {
+    color: var(--black) !important;
+    font-weight: 700;
+}
+
+.navbar-dark .navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(26, 71, 42, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e") !important;
+}
+
+.navbar-dark .navbar-toggler {
+    border-color: var(--text-dark);
+}
+
+/* Titres et textes */
+h1, h2, h3, h4, h5, h6 {
+    color: var(--black);
+    font-weight: 600;
+}
+
+p {
+    color: var(--text-dark);
+}
+
+/* Labels et textes de formulaire */
+.form-label {
+    color: var(--black) !important;
+    font-weight: 600;
+}
+
+.text-white {
+    color: var(--black) !important;
+}
+
+h2.text-white, h3.text-white {
+    color: var(--black) !important;
+}
+
+.form-text.text-white-50 {
+    color: var(--text-medium) !important;
+}
+
+.form-control {
+    background: rgba(255, 255, 255, 0.95);
+    border: 2px solid #666666;
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+    color: var(--black);
+}
+
+.form-control:focus {
+    background: var(--white);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgba(46, 204, 113, 0.25);
+    color: var(--black);
+}
+
+.form-control::placeholder {
+    color: var(--text-medium);
+    opacity: 0.8;
+}
+
+/* Messages et notifications */
+.success-message, .error-message {
+    color: var(--black);
+    font-weight: 500;
+}
+
+.error-message {
+    background: rgba(231, 76, 60, 0.15);
+}
+
+.success-message {
+    background: rgba(46, 204, 113, 0.15);
+}
+
+/* Sections CV */
+.cv-header h1 {
+    color: var(--black);
+}
+
+.cv-intro, .cv-contact p, .cv-skills li, .cv-education p, 
+.cv-projects p, .cv-experience p, .cv-achievements li {
+    color: var(--text-dark);
+}
+
+/* Input groups */
+.input-group .form-control {
+    color: var(--text-dark);
+}
+
+/* Boutons */
+.btn {
+    font-weight: 500;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+}
+
+.btn-danger {
+    color: var(--white);
+}
+
+.btn-success {
+    color: var(--white);
+}
+
+/* Footer */
+footer {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: var(--black) !important;
+}
+
+footer p {
+    color: var(--black) !important;
+}
+
+/* Formulaires */
+.form-control {
+    background: rgba(255, 255, 255, 0.95);
+    border: 2px solid #666666;
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+    color: var(--black);
+}
+
+.form-control:focus {
+    background: var(--white);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgba(46, 204, 113, 0.25);
+    color: var(--black);
+}
+
+.form-control::placeholder {
+    color: var(--text-medium);
+    opacity: 0.8;
+}
+
+/* Boutons avec animation */
+.btn {
+    border-radius: 10px;
+    padding: 0.8rem 1.5rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s ease, height 0.6s ease;
+}
+
+.btn:hover::after {
+    width: 200%;
+    height: 200%;
+}
+
+.btn-primary, .btn-success, .btn-danger {
+    border: none;
+    transform-origin: center;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Sections dynamiques */
+.mb-4 {
+    opacity: 0;
+    animation: fadeIn 0.6s ease-out forwards;
+}
+
+.mb-4:nth-child(1) { animation-delay: 0.1s; }
+.mb-4:nth-child(2) { animation-delay: 0.2s; }
+.mb-4:nth-child(3) { animation-delay: 0.3s; }
+.mb-4:nth-child(4) { animation-delay: 0.4s; }
+
+/* Input groups améliorés */
+.input-group {
+    margin-bottom: 1rem;
+    transition: all 0.3s ease;
+    background: var(--glass-bg);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid #666666;
+}
+
+.input-group:hover {
+    transform: translateX(5px);
+}
+
+/* Responsive design amélioré */
+@media (max-width: 1200px) {
+    .container {
+        max-width: 95% !important;
+    }
+}
+
+@media (max-width: 992px) {
+    .glass-card {
+        max-width: 90%;
+    }
+}
+
+@media (max-width: 768px) {
+    .glass-card {
+        padding: 1.5rem;
+        margin: 1rem auto;
+        max-width: 95%;
+    }
+    
+    .btn {
+        padding: 0.6rem 1rem;
+        font-size: 0.9rem;
+    }
+    
+    .form-control {
+        padding: 0.6rem 0.8rem;
+        font-size: 0.9rem;
+    }
+
+    .row {
+        margin: 0 -10px;
+    }
+
+    .col-md-6, .col-md-4, .col-md-3, .col-md-2, .col-md-1 {
+        padding: 0 10px;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
+
+    h3 {
+        font-size: 1.2rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .container {
+        padding: 0 15px;
+    }
+
+    .glass-card {
+        padding: 1rem;
+        margin: 0.5rem auto;
+    }
+
+    .btn {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+
+    .input-group {
+        flex-direction: column;
+    }
+
+    .input-group .form-control {
+        border-radius: 10px;
+        margin-bottom: 0.5rem;
+    }
+
+    .input-group .btn {
+        border-radius: 10px;
+    }
+
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+}
+
+/* Animations améliorées */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.skill-input, .education-entry, .project-entry {
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Messages d'erreur et de succès */
+.error-message, .success-message {
+    animation: shake 0.5s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}
+
+/* Style des messages d'erreur */
+.errorlist {
+    color: var(--error-color);
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.error-message {
+    padding: 1rem;
+    border-radius: 10px;
+    margin: 1rem 0;
+    border-left: 4px solid var(--error-color);
+    backdrop-filter: blur(8px);
+}
+
+/* Style des champs de formulaire */
+.form-control {
+    background: rgba(255, 255, 255, 0.95);
+    border: 2px solid #666666;
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+    color: var(--black);
+}
+
+.form-control:focus {
+    background: var(--white);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgba(46, 204, 113, 0.25);
+    color: var(--black);
+}
+
+.form-control::placeholder {
+    color: var(--text-medium);
+    opacity: 0.8;
+}
+
+/* Style des inputs */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="password"],
+input[type="number"],
+textarea {
+    color: var(--black) !important;
+    background: rgba(255, 255, 255, 0.95);
+    border: 2px solid #666666;
+}
+
+.skill-field,
+.language-field,
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="number"],
+.form-group input[type="tel"],
+.form-group input[type="password"],
+input[placeholder] {
+    color: var(--black) !important;
+    background-color: rgba(255, 255, 255, 0.95);
+    border: 2px solid #666666;
+}
+
+/* État hover des inputs */
+.form-group input:hover,
+.skill-field:hover,
+.language-field:hover,
+input[placeholder]:hover {
+    border-color: var(--primary-light);
+    background-color: var(--white);
+    color: var(--black);
+}
+
+/* État focus des inputs */
+.form-group input:focus,
+.skill-field:focus,
+.language-field:focus,
+input[placeholder]:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background-color: var(--white);
+    color: var(--black);
+    box-shadow: 0 0 0 4px rgba(46, 204, 113, 0.1);
+}
+
+/* Support du mode sombre */
+@media (prefers-color-scheme: dark) {
+    .form-group input[type="text"],
+    .form-group input[type="email"],
+    .form-group input[type="number"],
+    .form-group input[type="tel"],
+    .form-group input[type="password"],
+    .skill-field,
+    .language-field,
+    input[placeholder] {
+        background-color: rgba(255, 255, 255, 0.95);
+        border-color: var(--primary-light);
+        color: var(--black) !important;
+    }
+
+    input::placeholder {
+        color: var(--text-medium);
+    }
+
+    input:hover {
+        background-color: var(--white);
+        border-color: var(--primary-light);
+        color: var(--black);
+    }
+
+    input:focus {
+        background-color: var(--white);
+        border-color: var(--primary-color);
+        color: var(--black);
+        box-shadow: 0 0 0 4px rgba(46, 204, 113, 0.1);
+    }
+}
+
+/* Style des liens */
+a {
+    color: var(--primary-dark);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+a:hover {
+    color: var(--primary-color);
+    text-decoration: none;
+}
+
+/* Animation de chargement */
+.loading {
+    position: relative;
+    overflow: hidden;
+}
+
+.loading::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.2),
+        transparent
+    );
+    animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+    0% {
+        left: -100%;
+    }
+    100% {
+        left: 100%;
+    }
+}
+
+/* Sections */
+.section-title {
+    color: var(--black);
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Input groups */
+.input-group {
+    background: var(--glass-bg);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.input-group .form-control {
+    border: none;
+    border-right: 2px solid #666666;
+    border-radius: 10px 0 0 10px;
+}
+
+.input-group .btn {
+    border-radius: 0 10px 10px 0;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.skill-input, .education-entry, .project-entry {
+    animation: fadeIn 0.3s ease-out;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .glass-card {
+        padding: 1.5rem;
+        margin: 1rem 0;
+    }
+    
+    .btn {
+        padding: 0.6rem 1rem;
+    }
+    
+    .form-control {
+        padding: 0.6rem 0.8rem;
+    }
+}
+
+/* Print Styles */
+@media print {
+    body {
+        background: none;
+    }
+
+    .container {
+        margin: 0;
+        padding: 20px;
+        box-shadow: none;
+    }
+
+    .btn1,
+    .theme-selector {
+        display: none;
+    }
+}
+
+/* Ajout pour supprimer les marges d'impression du navigateur */
+@page {
+    margin: 0;
+}

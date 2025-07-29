@@ -1,0 +1,139 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}Aperçu du CV{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div id="cv-content" class="cv-container bg-white shadow rounded p-4">
+        <!-- En-tête du CV -->
+        <div class="text-center mb-4">
+            <h1 class="display-4">{{ resume.name }}</h1>
+            <p class="lead">{{ resume.about }}</p>
+            <div class="mt-3">
+                <p><i class="fas fa-envelope me-2"></i>{{ resume.email }}</p>
+                <p><i class="fas fa-phone me-2"></i>{{ resume.phone }}</p>
+            </div>
+        </div>
+
+        <div class="row">
+            <!-- Colonne de gauche -->
+            <div class="col-md-4">
+                {% if skills %}
+                <div class="mb-4">
+                    <h2 class="h3 border-bottom pb-2">Compétences</h2>
+                    <ul class="list-unstyled">
+                        {% for skill in skills %}
+                        <li class="mb-2">
+                            <span class="badge bg-primary">{{ skill.name }}</span>
+                            {% if skill.level %}
+                            <small class="text-muted">({{ skill.level }})</small>
+                            {% endif %}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+
+                {% if education %}
+                <div class="mb-4">
+                    <h2 class="h3 border-bottom pb-2">Formation</h2>
+                    {% for edu in education %}
+                    <div class="mb-3">
+                        <h3 class="h5">{{ edu.degree }}</h3>
+                        <p class="mb-1">{{ edu.institution }}</p>
+                        <small class="text-muted">{{ edu.start_date|date:"Y" }}</small>
+                        {% if edu.description %}
+                        <p class="mt-2">{{ edu.description }}</p>
+                        {% endif %}
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Colonne de droite -->
+            <div class="col-md-8">
+                {% if projects %}
+                <div class="mb-4">
+                    <h2 class="h3 border-bottom pb-2">Projets</h2>
+                    {% for project in projects %}
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <h3 class="h5 card-title">{{ project.title }}</h3>
+                            <p class="card-text">{{ project.description }}</p>
+                            {% if project.technologies %}
+                            <p class="card-text">
+                                <small class="text-muted">
+                                    <strong>Technologies :</strong> {{ project.technologies }}
+                                </small>
+                            </p>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="text-center mt-4">
+        <button onclick="printCV()" class="btn btn-primary btn-lg">
+            <i class="fas fa-download me-2"></i>Télécharger le CV
+        </button>
+        <a href="{% url 'saved_resumes' %}" class="btn btn-success btn-lg ms-2">
+            <i class="fas fa-folder-open me-2"></i>Mes CV
+        </a>
+        <!-- Le bouton Save est désactivé car le CV est déjà sauvegardé à la génération -->
+        <button class="btn btn-secondary btn-lg ms-2" disabled>
+            <i class="fas fa-save me-2"></i>CV sauvegardé
+        </button>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Imprimer uniquement le CV (conteneur #cv-content)
+function printCV() {
+    var printContents = document.getElementById('cv-content').innerHTML;
+    var originalContents = document.body.innerHTML;
+    document.body.innerHTML = printContents;
+    window.print();
+    document.body.innerHTML = originalContents;
+    window.location.reload(); // Pour restaurer les événements JS
+}
+document.addEventListener('DOMContentLoaded', function() {
+    // Animation des sections
+    const sections = document.querySelectorAll('.mb-4');
+    sections.forEach((section, index) => {
+        section.style.opacity = '0';
+        section.style.transform = 'translateY(20px)';
+        section.style.transition = 'all 0.5s ease';
+        section.style.transitionDelay = (index * 0.2) + 's';
+        
+        setTimeout(() => {
+            section.style.opacity = '1';
+            section.style.transform = 'translateY(0)';
+        }, 100);
+    });
+});
+</script>
+<style>
+/* Cacher tout sauf le CV lors de l'impression */
+@media print {
+    body * {
+        visibility: hidden !important;
+    }
+    #cv-content, #cv-content * {
+        visibility: visible !important;
+    }
+    #cv-content {
+        position: absolute !important;
+        left: 0; top: 0; width: 100%;
+    }
+}
+</style>
+{% endblock %}

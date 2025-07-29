@@ -1,0 +1,336 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block title %}Créer votre CV{% endblock %}
+
+{% block page_title %}Resume Builder{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+{% endblock %}
+
+{% block content %}
+<div class="glass-card">
+    <h2 class="text-center text-white mb-4">
+        <i class="fas fa-file-alt me-2"></i>Créez votre CV professionnel
+    </h2>
+    
+    <form action="{% if edit_mode %}{% url 'edit_resume' resume.id %}{% else %}{% url 'resume' %}{% endif %}" method="post" class="needs-validation" novalidate>
+        {% csrf_token %}
+        
+        <!-- Informations Personnelles -->
+        <div class="mb-4">
+            <h3 class="text-white mb-3">
+                <i class="fas fa-user me-2"></i>Informations Personnelles
+            </h3>
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label for="name" class="form-label text-white">Nom complet</label>
+                    <input type="text" class="form-control" id="name" name="name" required
+                        value="{% if edit_mode %}{{ resume.name }}{% endif %}">
+                </div>
+                <div class="col-md-6">
+                    <label for="email" class="form-label text-white">Email</label>
+                    <input type="email" class="form-control" id="email" name="email" required
+                        value="{% if edit_mode %}{{ resume.email }}{% endif %}">
+                </div>
+                <div class="col-md-6">
+                    <label for="phone" class="form-label text-white">Téléphone</label>
+                    <input type="tel" class="form-control" id="phone" name="phone" required
+                        value="{% if edit_mode %}{{ resume.phone }}{% endif %}">
+                </div>
+                <div class="col-12">
+                    <label for="about" class="form-label text-white">À propos de vous</label>
+                    <textarea class="form-control" id="about" name="about" rows="3" required>{% if edit_mode %}{{ resume.about }}{% endif %}</textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Compétences -->
+        <div class="mb-4">
+            <h3 class="text-white mb-3">
+                <i class="fas fa-tools me-2"></i>Compétences
+            </h3>
+            <div id="skills-container">
+                {% if edit_mode %}
+                    {% for skill in skills %}
+                    <div class="skill-input mb-2">
+                        <div class="input-group">
+                            <input type="text" class="form-control" name="skills[]" placeholder="Ex: Python, Management, etc." value="{{ skill.name }}">
+                            <button type="button" class="btn btn-danger" onclick="removeField(this)">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    {% if skills|length == 0 %}
+                    <div class="skill-input mb-2">
+                        <div class="input-group">
+                            <input type="text" class="form-control" name="skills[]" placeholder="Ex: Python, Management, etc.">
+                            <button type="button" class="btn btn-danger" onclick="removeField(this)">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                        </div>
+                    </div>
+                    {% endif %}
+                {% else %}
+                    <div class="skill-input mb-2">
+                        <div class="input-group">
+                            <input type="text" class="form-control" name="skills[]" placeholder="Ex: Python, Management, etc.">
+                            <button type="button" class="btn btn-danger" onclick="removeField(this)">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+            <button type="button" class="btn btn-success mt-2" onclick="addSkillField()">
+                <i class="fas fa-plus me-2"></i>Ajouter une compétence
+            </button>
+        </div>
+
+        <!-- Formation -->
+        <div class="mb-4">
+            <h3 class="text-white mb-3">
+                <i class="fas fa-graduation-cap me-2"></i>Formation
+            </h3>
+            <div id="education-container">
+                {% if edit_mode %}
+                    {% for edu in education %}
+                    <div class="education-entry mb-3">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <input type="text" class="form-control" name="degrees[]" placeholder="Diplôme" value="{{ edu.degree }}">
+                            </div>
+                            <div class="col-md-4">
+                                <input type="text" class="form-control" name="colleges[]" placeholder="Établissement" value="{{ edu.institution }}">
+                            </div>
+                            <div class="col-md-3">
+                                <input type="text" class="form-control" name="years[]" placeholder="Année" value="{{ edu.start_date|date:'Y' }}">
+                            </div>
+                            <div class="col-md-1">
+                                <button type="button" class="btn btn-danger w-100" onclick="removeField(this)">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    {% if education|length == 0 %}
+                    <div class="education-entry mb-3">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <input type="text" class="form-control" name="degrees[]" placeholder="Diplôme">
+                            </div>
+                            <div class="col-md-4">
+                                <input type="text" class="form-control" name="colleges[]" placeholder="Établissement">
+                            </div>
+                            <div class="col-md-3">
+                                <input type="text" class="form-control" name="years[]" placeholder="Année">
+                            </div>
+                            <div class="col-md-1">
+                                <button type="button" class="btn btn-danger w-100" onclick="removeField(this)">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                {% else %}
+                    <div class="education-entry mb-3">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <input type="text" class="form-control" name="degrees[]" placeholder="Diplôme">
+                            </div>
+                            <div class="col-md-4">
+                                <input type="text" class="form-control" name="colleges[]" placeholder="Établissement">
+                            </div>
+                            <div class="col-md-3">
+                                <input type="text" class="form-control" name="years[]" placeholder="Année">
+                            </div>
+                            <div class="col-md-1">
+                                <button type="button" class="btn btn-danger w-100" onclick="removeField(this)">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+            <button type="button" class="btn btn-success mt-2" onclick="addEducationField()">
+                <i class="fas fa-plus me-2"></i>Ajouter une formation
+            </button>
+        </div>
+
+        <!-- Projets -->
+        <div class="mb-4">
+            <h3 class="text-white mb-3">
+                <i class="fas fa-project-diagram me-2"></i>Projets
+            </h3>
+            <div id="projects-container">
+                {% if edit_mode %}
+                    {% for project in projects %}
+                    <div class="project-entry mb-3">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <input type="text" class="form-control" name="projects[]" placeholder="Titre du projet" value="{{ project.title }}">
+                            </div>
+                            <div class="col-md-2">
+                                <input type="text" class="form-control" name="durations[]" placeholder="Durée">
+                            </div>
+                            <div class="col-md-5">
+                                <input type="text" class="form-control" name="descriptions[]" placeholder="Description" value="{{ project.description }}">
+                            </div>
+                            <div class="col-md-1">
+                                <button type="button" class="btn btn-danger w-100" onclick="removeField(this)">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    {% if projects|length == 0 %}
+                    <div class="project-entry mb-3">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <input type="text" class="form-control" name="projects[]" placeholder="Titre du projet">
+                            </div>
+                            <div class="col-md-2">
+                                <input type="text" class="form-control" name="durations[]" placeholder="Durée">
+                            </div>
+                            <div class="col-md-5">
+                                <input type="text" class="form-control" name="descriptions[]" placeholder="Description">
+                            </div>
+                            <div class="col-md-1">
+                                <button type="button" class="btn btn-danger w-100" onclick="removeField(this)">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                {% else %}
+                    <div class="project-entry mb-3">
+                        <div class="row g-3">
+                            <div class="col-md-4">
+                                <input type="text" class="form-control" name="projects[]" placeholder="Titre du projet">
+                            </div>
+                            <div class="col-md-2">
+                                <input type="text" class="form-control" name="durations[]" placeholder="Durée">
+                            </div>
+                            <div class="col-md-5">
+                                <input type="text" class="form-control" name="descriptions[]" placeholder="Description">
+                            </div>
+                            <div class="col-md-1">
+                                <button type="button" class="btn btn-danger w-100" onclick="removeField(this)">
+                                    <i class="fas fa-minus"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+            <button type="button" class="btn btn-success mt-2" onclick="addProjectField()">
+                <i class="fas fa-plus me-2"></i>Ajouter un projet
+            </button>
+        </div>
+
+        <div class="d-grid gap-2 mt-4">
+            <button type="submit" class="btn btn-primary btn-lg">
+                <i class="fas fa-file-export me-2"></i>
+                {% if edit_mode %}Enregistrer les modifications{% else %}Générer le CV{% endif %}
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function removeField(button) {
+    button.closest('.skill-input, .education-entry, .project-entry').remove();
+}
+
+function addSkillField() {
+    const container = document.getElementById('skills-container');
+    const newSkill = document.createElement('div');
+    newSkill.className = 'skill-input mb-2';
+    newSkill.innerHTML = `
+        <div class="input-group">
+            <input type="text" class="form-control" name="skills[]" placeholder="Ex: Python, Management, etc.">
+            <button type="button" class="btn btn-danger" onclick="removeField(this)">
+                <i class="fas fa-minus"></i>
+            </button>
+        </div>
+    `;
+    container.appendChild(newSkill);
+}
+
+function addEducationField() {
+    const container = document.getElementById('education-container');
+    const newEducation = document.createElement('div');
+    newEducation.className = 'education-entry mb-3';
+    newEducation.innerHTML = `
+        <div class="row g-3">
+            <div class="col-md-4">
+                <input type="text" class="form-control" name="degrees[]" placeholder="Diplôme">
+            </div>
+            <div class="col-md-4">
+                <input type="text" class="form-control" name="colleges[]" placeholder="Établissement">
+            </div>
+            <div class="col-md-3">
+                <input type="text" class="form-control" name="years[]" placeholder="Année">
+            </div>
+            <div class="col-md-1">
+                <button type="button" class="btn btn-danger w-100" onclick="removeField(this)">
+                    <i class="fas fa-minus"></i>
+                </button>
+            </div>
+        </div>
+    `;
+    container.appendChild(newEducation);
+}
+
+function addProjectField() {
+    const container = document.getElementById('projects-container');
+    const newProject = document.createElement('div');
+    newProject.className = 'project-entry mb-3';
+    newProject.innerHTML = `
+        <div class="row g-3">
+            <div class="col-md-4">
+                <input type="text" class="form-control" name="projects[]" placeholder="Titre du projet">
+            </div>
+            <div class="col-md-2">
+                <input type="text" class="form-control" name="durations[]" placeholder="Durée">
+            </div>
+            <div class="col-md-5">
+                <input type="text" class="form-control" name="descriptions[]" placeholder="Description">
+            </div>
+            <div class="col-md-1">
+                <button type="button" class="btn btn-danger w-100" onclick="removeField(this)">
+                    <i class="fas fa-minus"></i>
+                </button>
+            </div>
+        </div>
+    `;
+    container.appendChild(newProject);
+}
+
+// Validation des formulaires Bootstrap
+(function () {
+    'use strict'
+    var forms = document.querySelectorAll('.needs-validation')
+    Array.prototype.slice.call(forms)
+        .forEach(function (form) {
+            form.addEventListener('submit', function (event) {
+                if (!form.checkValidity()) {
+                    event.preventDefault()
+                    event.stopPropagation()
+                }
+                form.classList.add('was-validated')
+            }, false)
+        })
+})()
+</script>
+{% endblock %}

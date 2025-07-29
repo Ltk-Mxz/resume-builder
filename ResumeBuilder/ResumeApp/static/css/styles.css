@@ -1,0 +1,863 @@
+@import "reset.css";
+
+/* Common styles */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Montserrat", sans-serif;
+}
+
+body {
+  background-color: #f0f2f5;
+}
+
+.page-title {
+  text-align: center;
+  color: #28a745;
+  font-size: 40px;
+  margin: 20px 0;
+}
+
+/* Simplified styles */
+.form-container {
+  display: block;
+  width: 50%;
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+.form-group input[type="text"],
+.form-group textarea {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #ddd;
+  border-radius: 5px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  background: #f8f9fa;
+}
+
+.form-group input[type="text"]:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+}
+
+.om {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.ed {
+  width: 100%;
+  display: flex;
+  gap: 4%;
+  margin-top: 10px;
+}
+
+.com {
+  width: 100%;
+  display: flex;
+  gap: 4%;
+  margin-top: 10px;
+}
+
+/* Resume template styles */
+.container {
+  background: white;
+  max-width: 800px;
+  margin: 60px auto;
+  min-height: 1100px;
+  padding: 40px;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.15);
+  border-radius: 10px;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  margin-bottom: 10px;
+  color: #2c3e50;
+}
+
+.header h3 {
+  text-transform: uppercase;
+  font-size: 16px;
+  font-weight: 500;
+  color: #7f8c8d;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.left,
+.right {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+h2 {
+  color: #2c3e50;
+  margin: 25px 0 15px 0;
+  padding-bottom: 5px;
+  border-bottom: 2px solid #3498db;
+}
+
+/* Button styles */
+.btn1 {
+  padding: 12px 30px;
+  font-size: 16px;
+  color: white;
+  background: #e74c3c;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 20px auto;
+  display: block;
+}
+
+.btn1:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(255, 75, 43, 0.4);
+  background: linear-gradient(135deg, #ff416c, #ff4b2b);
+}
+
+.btn1:active {
+  transform: translateY(1px);
+}
+
+.add-btn {
+  background: #2ecc71;
+  color: #fff;
+  padding: 8px 15px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 25px;
+}
+
+.add-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 176, 155, 0.3);
+  background: linear-gradient(135deg, #96c93d, #00b09b);
+}
+
+.add-btn i {
+  font-size: 12px;
+}
+
+.remove-btn {
+  background: #e74c3c;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 15px;
+  border: none;
+  cursor: pointer;
+}
+
+.remove-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(238, 82, 83, 0.3);
+  background: linear-gradient(135deg, #ee5253, #ff6b6b);
+}
+
+.remove-btn i {
+  font-size: 11px;
+}
+
+/* Style des conteneurs de boutons */
+.button-container {
+  display: flex;
+  gap: 10px;
+  margin: 15px 0;
+  align-items: center;
+}
+
+/* Animation pour les boutons */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.btn1:focus,
+.add-btn:focus,
+.remove-btn:focus {
+  animation: pulse 0.3s ease-in-out;
+  outline: none;
+}
+
+/* Style spécifique pour les boutons désactivés */
+.btn1:disabled,
+.add-btn:disabled,
+.remove-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Adaptation des boutons pour le mode sombre */
+@media (prefers-color-scheme: dark) {
+  .btn1,
+  .add-btn,
+  .remove-btn {
+    filter: brightness(0.9);
+  }
+}
+
+.skill-input,
+.language-input,
+.education-entry {
+  display: flex;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.skill-field,
+.language-field {
+  margin-right: 5px;
+}
+
+.education-entry .ed {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.project-entry,
+.experience-entry,
+.achievement-entry {
+  display: flex;
+  align-items: center;
+  margin-bottom: 15px;
+  width: 100%;
+}
+
+.project-entry input,
+.experience-entry input {
+  flex: 1;
+  margin-right: 10px;
+}
+
+.achievement-entry input {
+  width: calc(100% - 45px);
+  margin-right: 10px;
+}
+
+#projects-container,
+#experience-container,
+#achievements-container {
+  margin-bottom: 20px;
+}
+
+@media print {
+  .container {
+    margin: 0;
+    padding: 20px;
+    box-shadow: none;
+  }
+
+  .btn1 {
+    display: none;
+  }
+}
+
+/* Theme selector styles */
+.theme-selector {
+  margin: 20px 0;
+  padding: 15px;
+  background: var(--bg-color);
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+  border: 2px solid var(--primary);
+  margin-bottom: 30px;
+}
+
+.theme-selector h3 {
+  color: #e74c3c;
+  margin-bottom: 15px;
+}
+
+.theme-options {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.theme-option {
+  padding: 12px 25px;
+  background: white;
+  border: 2px solid #e74c3c;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+.theme-option:hover::after {
+  transform: scaleX(1);
+}
+
+.theme-option::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--primary);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.theme-option:hover {
+  background-color: #e74c3c;
+  color: white;
+}
+
+.theme-option.active {
+  background-color: #e74c3c;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(231, 76, 60, 0.2);
+}
+
+.theme-option.active::after {
+  content: "✓";
+  margin-left: 8px;
+}
+
+/* Theme styles for resume */
+.theme-modern {
+  font-family: "Roboto", sans-serif;
+  --primary-color: #e74c3c;
+  --secondary-color: #34495e;
+}
+
+.theme-classic {
+  font-family: "Times New Roman", serif;
+  --primary-color: #800000;
+  --secondary-color: #2c3e50;
+}
+
+.theme-minimal {
+  font-family: "Open Sans", sans-serif;
+  --primary-color: #c0392b;
+  --secondary-color: #2c3e50;
+}
+
+/* Resume container theme variations */
+.container[data-theme="modern"] {
+  padding: 50px;
+  border-radius: 15px;
+  font-family: var(--font-main);
+  background: var(--bg-color);
+  color: var(--text-color);
+  box-shadow: var(--shadow);
+  border-radius: var(--border-radius);
+}
+
+.container[data-theme="modern"] h2 {
+  color: var(--primary);
+  border-bottom: 3px solid var(--primary);
+}
+
+.container[data-theme="classic"] {
+  padding: 40px;
+  border: 2px solid var(--primary-color);
+  font-family: var(--font-main);
+  background: var(--bg-color);
+  color: var(--text-color);
+  border: 2px solid var(--primary);
+}
+
+.container[data-theme="classic"] h2 {
+  color: var(--primary);
+  border-bottom: 2px solid var(--primary);
+  font-style: italic;
+}
+
+.container[data-theme="minimal"] {
+  padding: 30px;
+  box-shadow: none;
+  border: 1px solid #eee;
+  font-family: var(--font-main);
+  background: var(--bg-color);
+  color: var(--text-color);
+  padding: 30px;
+  box-shadow: none;
+}
+
+.container[data-theme="minimal"] h2 {
+  color: var(--primary);
+  border-bottom: 1px solid var(--primary);
+}
+
+/* Section Styling */
+.section-title {
+  color: var(--primary);
+  font-size: 1.5em;
+  margin-bottom: 20px;
+  border-bottom: 2px solid var(--primary);
+  padding-bottom: 5px;
+}
+
+/* Input Groups */
+.input-group {
+  position: relative;
+  margin-bottom: 15px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #ddd;
+  border-radius: var(--border-radius);
+  transition: all 0.3s ease;
+}
+
+.input-group input:focus {
+  border-color: var(--primary);
+  outline: none;
+}
+
+/* Print Styles */
+@media print {
+  body {
+    background: none;
+  }
+
+  .container {
+    margin: 0;
+    padding: 20px;
+    box-shadow: none;
+  }
+
+  .btn1,
+  .theme-selector {
+    display: none;
+  }
+}
+
+/* Style des boutons dans les conteneurs */
+.skill-input,
+.language-input,
+.education-entry,
+.project-entry,
+.experience-entry,
+.achievement-entry {
+  position: relative;
+  padding: 15px;
+  background: #f8f9fa;
+  border-radius: 10px;
+  border: 1px solid #e9ecef;
+  margin-bottom: 10px;
+  transition: all 0.3s ease;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.skill-input:hover,
+.language-input:hover,
+.education-entry:hover,
+.project-entry:hover,
+.experience-entry:hover,
+.achievement-entry:hover {
+  background: #fff;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+  border-color: #dee2e6;
+}
+
+/* Style des champs de saisie */
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="number"],
+.form-group input[type="tel"],
+.form-group input[type="password"],
+.skill-field,
+.language-field,
+input[placeholder] {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 15px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.95);
+  transition: all 0.3s ease;
+  color: var(--black);
+  font-family: "Montserrat", sans-serif;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+}
+
+/* État hover des inputs */
+.form-group input:hover,
+.skill-field:hover,
+.language-field:hover,
+input[placeholder]:hover {
+  border-color: var(--primary-light);
+  background-color: var(--white);
+  color: var(--black);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.04);
+}
+
+/* État focus des inputs */
+.form-group input:focus,
+.skill-field:focus,
+.language-field:focus,
+input[placeholder]:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  background-color: var(--white);
+  color: var(--black);
+  box-shadow: 0 0 0 4px rgba(46, 204, 113, 0.1);
+  transform: translateY(-1px);
+}
+
+/* Style des placeholders */
+input::placeholder {
+  color: var(--text-medium);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+/* Style des labels */
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #2c3e50;
+  font-size: 14px;
+  letter-spacing: 0.3px;
+}
+
+/* Container des inputs dans les sections */
+.ed,
+.com {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.ed input,
+.com input {
+  flex: 1;
+  min-width: 200px;
+}
+
+/* Animation d'apparition pour les nouveaux champs */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.skill-input,
+.language-input,
+.education-entry,
+.project-entry,
+.experience-entry,
+.achievement-entry {
+  animation: slideDown 0.3s ease-out;
+}
+
+/* Style pour les inputs disabled */
+input:disabled {
+  background-color: #f3f4f6;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Style pour les inputs readonly */
+input:read-only {
+  background-color: #f8f9fa;
+  cursor: default;
+}
+
+/* Adaptation mobile */
+@media (max-width: 768px) {
+  .form-group input[type="text"],
+  .form-group input[type="email"],
+  .form-group input[type="number"],
+  .form-group input[type="tel"],
+  .form-group input[type="password"],
+  .skill-field,
+  .language-field,
+  input[placeholder] {
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+
+  .ed,
+  .com {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .ed input,
+  .com input {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* Support du mode sombre */
+@media (prefers-color-scheme: dark) {
+  .form-group input[type="text"],
+  .form-group input[type="email"],
+  .form-group input[type="number"],
+  .form-group input[type="tel"],
+  .form-group input[type="password"],
+  .skill-field,
+  .language-field,
+  input[placeholder] {
+    background-color: rgba(255, 255, 255, 0.95);
+    border-color: var(--primary-light);
+    color: var(--black);
+  }
+
+  input::placeholder {
+    color: var(--text-medium);
+  }
+
+  .form-group label {
+    color: #e2e8f0;
+  }
+
+  input:hover {
+    background-color: var(--white);
+    border-color: var(--primary-light);
+    color: var(--black);
+  }
+
+  input:focus {
+    background-color: var(--white);
+    border-color: var(--primary-color);
+    color: var(--black);
+    box-shadow: 0 0 0 4px rgba(46, 204, 113, 0.1);
+  }
+}
+
+/* ================= Responsive Layout Adjustments ================= */
+
+/* Pour les tablettes (max-width: 768px) */
+@media (max-width: 768px) {
+  /* Ajustement des conteneurs globaux */
+  .container {
+    padding: 20px;
+    margin: 20px auto;
+    min-height: auto; /* Suppression de la hauteur minimum fixe */
+  }
+
+  /* Dans la page de CV, empilement du contenu */
+  .main {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  /* Réduction de la taille du titre */
+  .page-title {
+    font-size: 30px;
+  }
+
+  /* Boutons et formulaires (si nécessaire) */
+  .btn1,
+  .add-btn,
+  .remove-btn {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+}
+
+/* Pour les mobiles (max-width: 480px) */
+@media (max-width: 480px) {
+  /* Ajustements du conteneur principal du formulaire */
+  .form-container {
+    width: 95%;
+    padding: 10px;
+  }
+
+  /* Réduction supplémentaire du titre */
+  .page-title {
+    font-size: 24px;
+  }
+
+  /* Ajustement des inputs pour une meilleure lisibilité */
+  .form-group input[type="text"],
+  .form-group input[type="email"],
+  .form-group input[type="number"],
+  .form-group input[type="tel"],
+  .form-group input[type="password"],
+  .skill-field,
+  .language-field,
+  input[placeholder] {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+}
+
+/* -------------------- Conteneurs dynamiques -------------------- */
+
+/* Assurer que les conteneurs d'entrées dynamiques pour l'éducation, les projets, l'expérience et les réalisations s'affichent en colonne */
+#education-container,
+#projects-container,
+#experience-container,
+#achievements-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+/* Style de la card pour le CV */
+.card {
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 900px;
+  width: 90%;
+}
+
+.cv-container {
+    background: var(--white);
+    color: var(--text-dark);
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+.cv-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.cv-name {
+    color: var(--black);
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.cv-intro {
+    color: var(--text-dark);
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.cv-sidebar {
+    background: rgba(46, 204, 113, 0.1);
+    padding: 2rem;
+    border-radius: 10px;
+}
+
+.cv-sidebar h2 {
+    color: var(--black);
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.cv-sidebar p, .cv-sidebar li {
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+}
+
+.cv-content h2 {
+    color: var(--black);
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    font-weight: 600;
+}
+
+.cv-content h3 {
+    color: var(--text-dark);
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.cv-content p {
+    color: var(--text-dark);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.cv-edu-entry, .cv-project-entry, .cv-exp-entry {
+    margin-bottom: 1.5rem;
+}
+
+.cv-edu-entry h3, .cv-project-entry h3, .cv-exp-entry h3 {
+    color: var(--black);
+    font-weight: 600;
+}
+
+.cv-edu-entry p, .cv-project-entry p, .cv-exp-entry p {
+    color: var(--text-dark);
+}
+
+.cv-languages li, .cv-skills li, .cv-achievements li {
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+}
+
+/* Bouton de téléchargement */
+.btn1 {
+    background-color: var(--primary-color);
+    color: var(--white);
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn1:hover {
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+}

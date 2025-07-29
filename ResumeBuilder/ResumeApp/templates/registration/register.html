@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block title %}Inscription{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="glass-card">
+            <h2 class="text-center text-white mb-4">Inscription</h2>
+            <form method="post" class="needs-validation" novalidate>
+                {% csrf_token %}
+                {% if form.errors %}
+                <div class="error-message">
+                    <i class="fas fa-exclamation-circle"></i>
+                    Veuillez corriger les erreurs ci-dessous.
+                </div>
+                {% endif %}
+                
+                <div class="mb-3">
+                    <label for="id_username" class="form-label text-white">Nom d'utilisateur</label>
+                    <input type="text" name="username" class="form-control {% if form.username.errors %}is-invalid{% endif %}" 
+                           id="id_username" required>
+                    {% if form.username.errors %}
+                    <div class="invalid-feedback">
+                        {{ form.username.errors|join:", " }}
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <div class="mb-3">
+                    <label for="id_password1" class="form-label text-white">Mot de passe</label>
+                    <input type="password" name="password1" class="form-control {% if form.password1.errors %}is-invalid{% endif %}" 
+                           id="id_password1" required>
+                    {% if form.password1.errors %}
+                    <div class="invalid-feedback">
+                        {{ form.password1.errors|join:", " }}
+                    </div>
+                    {% endif %}
+                    <div class="form-text text-white-50">
+                        Le mot de passe doit contenir au moins 8 caractères.
+                    </div>
+                </div>
+                
+                <div class="mb-4">
+                    <label for="id_password2" class="form-label text-white">Confirmer le mot de passe</label>
+                    <input type="password" name="password2" class="form-control {% if form.password2.errors %}is-invalid{% endif %}" 
+                           id="id_password2" required>
+                    {% if form.password2.errors %}
+                    <div class="invalid-feedback">
+                        {{ form.password2.errors|join:", " }}
+                    </div>
+                    {% endif %}
+                </div>
+                
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        <i class="fas fa-user-plus me-2"></i>S'inscrire
+                    </button>
+                </div>
+            </form>
+            
+            <div class="text-center mt-4">
+                <p class="text-white">
+                    Déjà un compte ? 
+                    <a href="{% url 'login' %}" class="text-white"><strong>Se connecter</strong></a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

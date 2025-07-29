@@ -1,0 +1,126 @@
+/* Reset CSS */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+input, button, textarea, select {
+    font: inherit;
+    color: inherit;
+}
+
+button {
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+/* Augmenter la spécificité pour les formulaires */
+.form-container input[type="text"],
+.form-container input[type="email"],
+.form-container input[type="password"],
+.form-container input[type="tel"],
+.form-container input[type="number"] {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    background: white;
+    margin-bottom: 10px;
+}
+
+/* États des éléments */
+.form-container input:focus {
+    outline: none;
+    border-color: #e74c3c;
+    box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+}
+
+.btn1:active,
+.add-btn:active,
+.remove-btn:active {
+    transform: translateY(1px);
+}
+
+.form-group {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+/* Forcer les styles des conteneurs */
+.skill-input,
+.language-input,
+.education-entry,
+.project-entry,
+.experience-entry,
+.achievement-entry {
+    position: relative !important;
+    padding: 15px !important;
+    background: #f8f9fa !important;
+    border-radius: 10px !important;
+    border: 1px solid #e9ecef !important;
+    margin-bottom: 10px !important;
+    width: 100% !important;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Corriger la mise en page flexible */
+.com, .ed {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+}
+
+.com input, .ed input {
+    flex: 1;
+    min-width: 200px;
+}
+
+/* Style des boutons plus robuste */
+.btn1, 
+.add-btn, 
+.remove-btn {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+/* Correction pour le mode responsive */
+@media (max-width: 768px) {
+    .com, .ed {
+        flex-direction: column;
+    }
+
+    .com input, .ed input {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .remove-btn {
+        align-self: flex-end;
+        margin-top: 10px;
+    }
+}
